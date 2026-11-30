@@ -21,28 +21,51 @@ class Carrinho:
         - ValueError se quantidade não for inteiro >= 1
         - Se já existir produto com o mesmo nome, soma a quantidade
         """
-        # TODO
-        pass
+        if not isinstance(produto, Produto):
+            raise TypeError
+        else:
+            if not isinstance(quantidade, int):
+                raise ValueError
+            elif quantidade <= 0:
+                raise ValueError
+            else:
+                if produto.nome in self._itens:
+                    self._itens[produto.nome]['quantidade'] += quantidade
+                else:    
+                    self._itens[produto.nome] = {'produto': produto, 'quantidade': quantidade}
+        # DONE?
 
     def remover(self, nome: str) -> None:
         """Remove o produto inteiro. KeyError se não existir."""
-        # TODO
-        pass
+        if nome not in self._itens:
+            raise KeyError
+        else:
+            del self._itens[nome]
+        #DONE
 
     def subtotal(self) -> float:
         """Soma de preco * quantidade (sem impostos)."""
-        # TODO
-        pass
+        sub = 0
+        for produtos in self._itens:
+            sub += self._itens[produtos]['produto'].preco * self._itens[produtos]['quantidade']
+
+        return sub
+        # DONE?
 
     def total_impostos(self) -> float:
         """Soma de produto.imposto() * quantidade."""
-        # TODO
-        pass
+        imp = 0
+        for produtos in self._itens:
+            imp += self._itens[produtos]['produto'].imposto() * self._itens[produtos]['quantidade']
+        
+        return imp
+        # DONE?
 
     def total(self) -> float:
         """subtotal() + total_impostos()"""
-        # TODO
-        pass
+        truetotal = self.subtotal() + self.total_impostos()
+        return truetotal
+        # DONE?
 
     def economia(self) -> float:
         """
@@ -51,18 +74,26 @@ class Carrinho:
             soma de round(preco * ALIQUOTA_PADRAO, 2) * quantidade
             menos total_impostos()
         """
-        # TODO
-        pass
+        com_prd = 0
+        for produtos in self._itens:
+            com_prd += round(self._itens[produtos]['produto'].preco * ALIQUOTA_PADRAO, 2) * self._itens[produtos]['quantidade']
+        
+        economizado = com_prd - self.total_impostos()
+        return economizado
+        # DONE???
 
     def __len__(self) -> int:
         """Total de UNIDADES no carrinho."""
-        # TODO
-        pass
+        unidades = 0
+        for produtos in self._itens:
+            unidades += self._itens[produtos]['quantidade']
+        return unidades
+        # DONE?
 
     def __contains__(self, nome: str) -> bool:
         """Permite: 'Arroz 5kg' in carrinho"""
-        # TODO
-        pass
+        return nome in self._itens
+        # DONE
 
 
 if __name__ == "__main__":
@@ -72,4 +103,6 @@ if __name__ == "__main__":
     c.adicionar(ProdutoCestaBasica("Feijão 1kg", 8.00), 2)
     c.adicionar(ProdutoPadrao("Chocolate", 10.00))
     print("Total:", c.total())
+    print("Impostos:", c.total_impostos())
     print("Economia:", c.economia())
+    print(len(c))
